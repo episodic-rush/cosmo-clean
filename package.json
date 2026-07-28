@@ -1,0 +1,131 @@
+{
+  "private": true,
+  "version": "0.0.1",
+  "name": "wundergraph-cosmo",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "WunderGraph Maintainers",
+    "email": "info@wundergraph.com"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "https",
+    "url": "https://github.com/wundergraph/cosmo"
+  },
+  "bin": {
+    "wgc": "./dist/index.js"
+  },
+  "homepage": "https://wundergraph.com",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "./scripts/run-tests.sh",
+    "test:all": "pnpm run -r --parallel test",
+    "generate": "pnpm buf generate --path proto/wg/cosmo/platform --path proto/wg/cosmo/notifications --path proto/wg/cosmo/common --path proto/wg/cosmo/node --template buf.ts.gen.yaml && pnpm -r run --filter './connect' build",
+    "husky": "husky install",
+    "lint:fix": "pnpm run -r --parallel lint:fix",
+    "format": "pnpm run -r --parallel format",
+    "clean": "rm -rf node_modules **/node_modules dist **/dist gen **/gen .next **/.next tsconfig.tsbuildinfo **/tsconfig.tsbuildinfo .eslintcache **/.eslintcache",
+    "release-preview": "lerna publish --ignore-scripts --dry-run",
+    "release": "lerna publish -y",
+    "wgc": "DO_NOT_TRACK=1 pnpm -r run --filter './cli' wgc"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "22.22.2",
+    "pnpm": "9"
+  },
+  "lint-staged": {
+    "**/*.go": [
+      "sh -c 'for file in \"$@\"; do case \"$file\" in */gen/*|*/vendor/*) ;; *) gofmt -w \"$file\" ;; esac; done' --"
+    ],
+    "*.{js,jsx,ts,tsx,md,mdx,yml,yaml,css,json,graphql,gql}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@graphiql/plugin-explorer": "^3.1.0",
+    "@graphiql/toolkit": "^0.9.1",
+    "graphiql": "^3.3.2"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.34.0",
+    "@bufbuild/protoc-gen-es": "catalog:",
+    "@commitlint/cli": "19.8.0",
+    "@commitlint/config-conventional": "19.8.0",
+    "@connectrpc/connect-query": "catalog:",
+    "@connectrpc/protoc-gen-connect-query": "catalog:",
+    "@lerna-lite/cli": "4.11.4",
+    "@lerna-lite/publish": "4.11.4",
+    "@lerna-lite/version": "4.11.4",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.10",
+    "prettier": "catalog:",
+    "ts-node": "^10.9.2",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "18.3.1",
+      "graphql": "16.9.0",
+      "cross-spawn": "7.0.6",
+      "next": "15.5.19",
+      "zod": "^3.25.0",
+      "debug": "<4.4.2",
+      "supports-color": "<10.2.1",
+      "wrap-ansi": "<9.0.1",
+      "color-convert": "<3.1.1",
+      "color-name": "<2.0.1",
+      "is-arrayish": "<0.3.3",
+      "slice-ansi": "<7.1.1",
+      "color": "<5.0.1",
+      "color-string": "<2.1.1",
+      "simple-swizzle": "<0.2.3",
+      "supports-hyperlinks": "<4.1.1",
+      "has-ansi": "<6.0.1",
+      "chalk-template": "<1.1.1",
+      "backslash": "<0.2.1",
+      "qs": "6.15.2",
+      "mdast-util-to-hast": ">=13.2.1",
+      "js-yaml": ">=4.1.1",
+      "fast-uri": "3.1.2",
+      "tmp": "0.2.7",
+      "fast-xml-parser": "5.8.0",
+      "@aws-sdk/client-sesv2": "^3.996.0",
+      "handlebars": "4.7.9",
+      "socket.io-parser": "4.2.6",
+      "minimatch@3.x": "3.1.4",
+      "minimatch@4.x": "4.2.5",
+      "minimatch@5.x": "5.1.8",
+      "minimatch@8.x": "8.0.6",
+      "minimatch@9.x": "9.0.7",
+      "minimatch@10.x": "10.2.4",
+      "express-rate-limit": "8.2.2",
+      "serialize-javascript": "7.0.5",
+      "markdown-it": "14.3.0",
+      "rollup@3.29.5": "3.30.0",
+      "@rollup/pluginutils@5.3.0>rollup": "4.59.0",
+      "shell-quote": "1.8.4",
+      "picomatch@2.x": "2.3.2",
+      "picomatch@4.x": "4.0.4",
+      "brace-expansion@1.x": "1.1.13",
+      "brace-expansion@2.x": "2.0.3",
+      "yaml@2.x": "2.8.3",
+      "path-to-regexp@8.x": "8.4.0",
+      "ip-address@10.x": "10.1.1",
+      "ws@8.x": "8.21.0",
+      "ajv@6.x": "6.14.0",
+      "hono@4.x": "4.12.25",
+      "dompurify": "3.4.12",
+      "postcss": "8.5.10",
+      "sigstore": "4.1.1"
+    },
+    "patchedDependencies": {
+      "graphql@16.9.0": "patches/graphql@16.9.0.patch"
+    }
+  },
+  "packageManager": "pnpm@9.12.3"
+}

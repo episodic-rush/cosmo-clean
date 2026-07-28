@@ -1,0 +1,22 @@
+{
+  "name": "aws-lambda-router",
+  "version": "0.42.3",
+  "private": true,
+  "description": "Placeholder package to simplify versioning and releasing with lerna.",
+  "keywords": [
+    "wundergraph",
+    "router",
+    "cosmo",
+    "graphql",
+    "aws-lambda",
+    "serverless"
+  ],
+  "scripts": {
+    "format": "go fmt ./..."
+  },
+  "author": {
+    "name": "WunderGraph Maintainers",
+    "email": "info@wundergraph.com"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "admission-server",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "rm -rf dist && tsc",
+    "format": "prettier -w -c ."
+  },
+  "dependencies": {
+    "@hono/node-server": "1.19.13",
+    "@wundergraph/cosmo-shared": "workspace:^",
+    "dotenv": "catalog:",
+    "hono": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

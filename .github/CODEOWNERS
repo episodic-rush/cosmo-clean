@@ -1,0 +1,35 @@
+# Give everyone ownership for everything exceptions listed below
+*                   @wundergraph/Cosmo @wundergraph/Router
+
+# Protect the CODEOWNERS file
+/.github/CODEOWNERS @wundergraph/Owners
+
+/.github/actions/   @wundergraph/Platform
+/.github/scripts/   @wundergraph/Platform
+/.github/workflows/ @wundergraph/Platform
+/admission-server/  @wundergraph/Cosmo
+/cdn-server/        @wundergraph/Cosmo @wundergraph/Platform
+/cli/               @wundergraph/Cosmo
+/composition/       @wundergraph/Cosmo
+/connect/           @wundergraph/Router
+/connect-go/        @wundergraph/Router
+/controlplane/      @wundergraph/Cosmo
+/graphqlmetrics/    @wundergraph/Platform
+/helm/              @wundergraph/Platform
+/infrastructure/    @wundergraph/Platform
+/keycloak/          @wundergraph/Cosmo
+/otelcollector/     @wundergraph/Platform
+/playground/        @wundergraph/Cosmo
+/protographic/      @wundergraph/Router
+/router/            @wundergraph/Router
+/router-tests/      @wundergraph/Router
+/router-plugin/     @wundergraph/Router
+/studio/            @wundergraph/Cosmo
+
+/.release-please-manifest.json @wundergraph/Platform
+
+# generated protobuf files, sourced from /proto/
+/router/gen/
+/connect-go/gen/
+/graphqlmetrics/gen/
+/connect/src/wg/

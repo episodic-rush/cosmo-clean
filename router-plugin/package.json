@@ -1,0 +1,20 @@
+{
+  "name": "router-plugin",
+  "version": "0.8.2",
+  "private": true,
+  "description": "The WunderGraph Router Plugin SDK to build subgraphs as gRPC plugins.",
+  "keywords": [
+    "wundergraph",
+    "router",
+    "cosmo",
+    "plugin"
+  ],
+  "scripts": {
+    "format": "go fmt ./..."
+  },
+  "author": {
+    "name": "WunderGraph Maintainers",
+    "email": "info@wundergraph.com"
+  },
+  "license": "Apache-2.0"
+}
